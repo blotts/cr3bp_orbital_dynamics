@@ -34,7 +34,7 @@ def plot_locations():
         ax.set_xlim(mu[0], mu[-1])
         ax.grid(True, alpha=0.3)
     fig.suptitle("Libration points: Mass-ratio dependence")
-    save_figure(fig, "Libration_point_locations.png")
+    save_figure(fig, "equilibrium_analysis/Libration_point_locations.png")
     print(f"L1 at mu = 0.5: {x[-1, 0]:.9f}")
     print(f"L3 endpoints: {x[0, 2]:.9f}, {x[-1, 2]:.9f}")
     print(f"Hill ratios at mu = 1e-6: {d1[0]:.9f}, {d2[0]:.9f}")
@@ -215,7 +215,7 @@ def plot_initial_guess():
         bbox_to_anchor=(0.5, 0.035),
         frameon=False,
     )
-    save_figure(fig, "Earth-Moon_L1_initial_guess.png")
+    save_figure(fig, "equilibrium_analysis/Earth-Moon_L1_initial_guess.png")
 
 
 def main():
@@ -223,7 +223,7 @@ def main():
     plot_locations()
     report_eigenstructure()
     plot_initial_guess()
-    print(f"\nFigures saved to: {FIG_DIR}")
+    print(f"\nFigures saved to: {FIG_DIR / 'equilibrium_analysis'}")
 
 
 if __name__ == "__main__":

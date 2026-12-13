@@ -105,7 +105,7 @@ def verify_orbit(u0, T, equilibrium, e, omega, a, mu=MU_EM):
         bbox_to_anchor=(0.5, 0.035),
         frameon=False,
     )
-    save_figure(fig, "Earth-Moon_L1_corrected_orbit.png")
+    save_figure(fig, "orbit_correction/Earth-Moon_L1_corrected_orbit.png")
 
 
 def full_period_corrector(u0, T, method, mu=MU_EM):
@@ -241,7 +241,7 @@ def compare_full_period_correctors(u0, T, guess, T_guess):
         ax.grid(True, alpha=0.3)
         ax.legend(loc="best", fontsize=8)
     fig.suptitle("Single shooting: Convergence histories")
-    save_figure(fig, "Full_period_corrector_convergence.png")
+    save_figure(fig, "orbit_correction/Full_period_corrector_convergence.png")
     (DATA_DIR / "full_period_history.csv").write_text("\n".join(rows) + "\n")
 
 
@@ -266,7 +266,7 @@ def main():
     )
     verify_orbit(u0, T, equilibrium, e, omega, a)
     compare_full_period_correctors(u0, T, guess, T_guess)
-    print(f"\nFigures saved to: {FIG_DIR}")
+    print(f"\nFigures saved to: {FIG_DIR / 'orbit_correction'}")
 
 
 if __name__ == "__main__":

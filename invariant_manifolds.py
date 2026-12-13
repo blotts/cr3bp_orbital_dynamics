@@ -103,7 +103,7 @@ def stability_indices(family):
     for ax in axes:
         ax.grid(True, alpha=0.3)
     fig.suptitle("Earth-Moon: Lyapunov family stability")
-    save_figure(fig, "Lyapunov_stability_indices.png")
+    save_figure(fig, "invariant_manifolds/Lyapunov_stability_indices.png")
 
 
 def orbit_directions(family):
@@ -246,7 +246,7 @@ def plot_tubes(sol, T, C, branches):
         ncol=3,
         bbox_to_anchor=(0.5, 0.035),
     )
-    save_figure(fig, "Lyapunov_manifold_tubes.png")
+    save_figure(fig, "invariant_manifolds/Lyapunov_manifold_tubes.png")
 
 
 def y_crossing(t, u, mu):
@@ -350,7 +350,7 @@ def homoclinic_connection(sol, T, C, vu, vs, signs):
         ncol=2,
         bbox_to_anchor=(0.5, 0.025),
     )
-    save_figure(fig, "Homoclinic_section.png")
+    save_figure(fig, "invariant_manifolds/Homoclinic_section.png")
     # Propagate both time directions from the projected section state.
     # This reconstructs a finite approximation to the homoclinic trajectory.
     trajectories = []
@@ -399,7 +399,7 @@ def homoclinic_connection(sol, T, C, vu, vs, signs):
         bbox_to_anchor=(0.5, 0.025),
         fontsize=8,
     )
-    save_figure(fig, "Homoclinic_trajectory.png")
+    save_figure(fig, "invariant_manifolds/Homoclinic_trajectory.png")
 
 
 def main():
@@ -410,7 +410,7 @@ def main():
     branches, signs = tube_branches(sol, T, vu, vs)
     plot_tubes(sol, T, C, branches)
     homoclinic_connection(sol, T, C, vu, vs, signs)
-    print(f"\nFigures saved to: {FIG_DIR}")
+    print(f"\nFigures saved to: {FIG_DIR / 'invariant_manifolds'}")
 
 
 if __name__ == "__main__":

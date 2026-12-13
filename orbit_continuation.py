@@ -328,9 +328,9 @@ def plot_hodograph(records, multiple=None):
     save_figure(
         fig,
         (
-            "Hodograph_comparison.png"
+            "orbit_continuation/Hodograph_comparison.png"
             if multiple is not None
-            else "Lyapunov_hodograph.png"
+            else "orbit_continuation/Lyapunov_hodograph.png"
         ),
     )
 
@@ -370,7 +370,7 @@ def plot_family(records, xL1):
         bbox_to_anchor=(0.5, 0.035),
         frameon=False,
     )
-    save_figure(fig, "Lyapunov_family.png")
+    save_figure(fig, "orbit_continuation/Lyapunov_family.png")
 
 
 def main():
@@ -385,7 +385,7 @@ def main():
     multiple = continue_multiple(u0, T, xL1)
     save_family(multiple, "multiple_shooting_family.npz")
     plot_hodograph(records, multiple)
-    print(f"\nFigures saved to: {FIG_DIR}")
+    print(f"\nFigures saved to: {FIG_DIR / 'orbit_continuation'}")
 
 
 if __name__ == "__main__":

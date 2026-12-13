@@ -6,9 +6,9 @@ The calculations use nondimensional, barycentric rotating coordinates. The prima
 
 ## Results
 
-![Earth-Moon L1 Lyapunov family](figures/Lyapunov_family.png)
+![Earth-Moon L1 Lyapunov family](figures/orbit_continuation/Lyapunov_family.png)
 
-![Stable and unstable invariant manifolds](figures/Lyapunov_manifold_tubes.png)
+![Stable and unstable invariant manifolds](figures/invariant_manifolds/Lyapunov_manifold_tubes.png)
 
 | Analysis | Result |
 | --- | --- |
@@ -45,7 +45,7 @@ The dynamics and variational equations are integrated with SciPy's DOP853 solver
 | `plotting.py` | Matplotlib style and shared output handling |
 | `run_all.py` | Run the complete analysis |
 | `tests/` | Numerical consistency checks |
-| `figures/` | Generated plots |
+| `figures/` | Generated plots, grouped by analysis script |
 | `data/` | Eigenstructure, initial conditions, orbit families, convergence histories, stability data and manifold cuts |
 
 ## Running the project
@@ -57,7 +57,7 @@ python -m pip install -r requirements.txt
 python run_all.py
 ```
 
-Figures and numerical outputs are saved to `figures/` and `data/`. Existing files with the same names are replaced. Each analysis can also be run individually, for example:
+Figures and numerical outputs are saved to `figures/` and `data/`. Figures are grouped in five subfolders: `zero_velocity/`, `equilibrium_analysis/`, `orbit_correction/`, `orbit_continuation/`, and `invariant_manifolds/`. Existing files with the same names are replaced. Each analysis can also be run individually, for example:
 
 ```bash
 python orbit_correction.py
@@ -75,4 +75,4 @@ python -m unittest discover -s tests
 
 ## Additional figures
 
-[Zero-velocity curves](figures/Earth-Moon_regimes.png) · [Sun-Earth Hill-scale geometry](figures/Sun-Earth_zoom.png) · [Poincaré section](figures/Earth-Moon_Poincare.png) · [Linear initial guess](figures/Earth-Moon_L1_initial_guess.png) · [Corrected orbit](figures/Earth-Moon_L1_corrected_orbit.png) · [Continuation comparison](figures/Hodograph_comparison.png) · [Stability indices](figures/Lyapunov_stability_indices.png) · [Homoclinic trajectory](figures/Homoclinic_trajectory.png)
+[Zero-velocity curves](figures/zero_velocity/Earth-Moon_regimes.png) · [Sun-Earth Hill-scale geometry](figures/zero_velocity/Sun-Earth_zoom.png) · [Poincaré section](figures/zero_velocity/Earth-Moon_Poincare.png) · [Linear initial guess](figures/equilibrium_analysis/Earth-Moon_L1_initial_guess.png) · [Corrected orbit](figures/orbit_correction/Earth-Moon_L1_corrected_orbit.png) · [Continuation comparison](figures/orbit_continuation/Hodograph_comparison.png) · [Stability indices](figures/invariant_manifolds/Lyapunov_stability_indices.png) · [Homoclinic trajectory](figures/invariant_manifolds/Homoclinic_trajectory.png)

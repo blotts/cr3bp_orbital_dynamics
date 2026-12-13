@@ -147,7 +147,7 @@ def plot_regimes(name, mu, values, points):
         frameon=False,
         fontsize=10,
     )
-    save_figure(fig, f"{name}_regimes.png")
+    save_figure(fig, f"zero_velocity/{name}_regimes.png")
 
 
 def plot_critical(name, mu, points, critical):
@@ -210,7 +210,7 @@ def plot_critical(name, mu, points, critical):
         frameon=False,
         fontsize=10.5,
     )
-    save_figure(fig, f"{name}_critical.png")
+    save_figure(fig, f"zero_velocity/{name}_critical.png")
 
 
 def plot_sun_earth_zoom(mu, values, points):
@@ -271,7 +271,7 @@ def plot_sun_earth_zoom(mu, values, points):
         frameon=False,
         fontsize=10,
     )
-    save_figure(fig, "Sun-Earth_zoom.png")
+    save_figure(fig, "zero_velocity/Sun-Earth_zoom.png")
 
 
 def poincare_section(points):
@@ -422,7 +422,7 @@ def poincare_section(points):
         zorder=12,
     )
     fig.suptitle("Earth-Moon: Poincaré section")
-    save_figure(fig, "Earth-Moon_Poincare.png")
+    save_figure(fig, "zero_velocity/Earth-Moon_Poincare.png")
     print(
         f"Crossings: {total_crossings} | Max Jacobi drift: {max_drift:.3e}"
         f" | Max boundary violation: {max_violation:.3e}"
@@ -456,7 +456,7 @@ def main():
             earth_moon_points = points
 
     poincare_section(earth_moon_points)
-    print(f"\nFigures saved to: {FIG_DIR}")
+    print(f"\nFigures saved to: {FIG_DIR / 'zero_velocity'}")
 
 
 if __name__ == "__main__":

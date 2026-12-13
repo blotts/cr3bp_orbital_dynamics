@@ -118,8 +118,9 @@ def prepare_output():
 
 
 def save_figure(fig, name):
-    FIG_DIR.mkdir(exist_ok=True)
-    fig.savefig(FIG_DIR / name, dpi=240, facecolor="white")
+    path = FIG_DIR / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=240, facecolor="white")
     plt.close(fig)
 
 
